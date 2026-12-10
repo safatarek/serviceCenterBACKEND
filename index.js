@@ -2,6 +2,7 @@ const express = require('express');
 const cookieParser = require('cookie-parser');
 const rateLimit = require('express-rate-limit');
 const cors = require('cors');
+const authRouter = require('./routes/authRoutes');
 
 // Create an instance of the Express application
 const app = express();
@@ -20,6 +21,7 @@ app.use(cors({
   credentials: true
 }));
 app.use(cookieParser());
+app.use('/auth', limiter, authRouter); // Apply rate limiting to login and register requests
 
 module.exports = {
   app,
