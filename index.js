@@ -3,6 +3,7 @@ const cookieParser = require('cookie-parser');
 const rateLimit = require('express-rate-limit');
 const cors = require('cors');
 const authRouter = require('./routes/authRoutes');
+const userRouter = require('./routes/userRoutes');
 
 // Create an instance of the Express application
 const app = express();
@@ -10,7 +11,7 @@ const app = express();
 // Rate limiting middleware to prevent abuse
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 5, // Limit each IP to 5 requests per windowMs
+  max: 5, // Limit each IP to 5 requests per windowMs.
   message: 'Too many requests from this IP, please try again later.'
 });
 
@@ -22,7 +23,7 @@ app.use(cors({
 }));
 app.use(cookieParser());
 app.use('/auth', limiter, authRouter); // Apply rate limiting to login and register requests
-
+app.use('/users', userRouter);
 module.exports = {
   app,
 };
