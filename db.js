@@ -7,7 +7,8 @@ const db = mysql.createPool({
     port: 3306,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME
+    database: process.env.DB_NAME,
+    allowPublicKeyRetrieval: true //because of a newer sql version
 });
 
 const createUserTable = `CREATE TABLE IF NOT EXISTS USERS (
