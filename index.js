@@ -6,6 +6,7 @@ const authRouter = require('./routes/authRoutes');
 const userRouter = require('./routes/userRoutes');
 const serviceCenterRouter = require('./routes/serviceCenterRoutes');
 const serviceRouter = require('./routes/serviceRoutes');
+const slotRouter = require('./routes/slotRoutes');
 
 // Create an instance of the Express application
 const app = express();
@@ -28,6 +29,7 @@ app.use('/auth', limiter, authRouter); // Apply rate limiting to login and regis
 app.use('/users', userRouter);
 app.use('/service-centers', serviceCenterRouter);
 app.use('/services', serviceRouter);
+app.use('/slots', slotRouter);
 
 
 module.exports = {
