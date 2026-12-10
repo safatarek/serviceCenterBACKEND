@@ -2,7 +2,7 @@ const { app } = require('./index.js');
 const {
   db,
   createUserTable,
-  createServiceCentreTable,
+  createServiceCenterTable,
   createServiceTable,
   createSlotTable,
   createBookingTable,
@@ -15,8 +15,8 @@ async function startServer() {
     await db.query(createUserTable);
     console.log('Users table created or already exists.');
 
-    await db.query(createServiceCentreTable);
-    console.log('Service centres table created or already exists.');
+    await db.query(createServiceCenterTable);
+    console.log('Service centers table created or already exists.');
 
     await db.query(createServiceTable);
     console.log('Services table created or already exists.');

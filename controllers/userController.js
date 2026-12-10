@@ -50,7 +50,7 @@ const retrieveUserById = async (req, res) => {
     }
 };
 
-// approval from admin is required for service centre accounts, so they cant be changed here
+// approval from admin is required for service center accounts, so they cant be changed here
 const updateUserRole = async (req, res) => {
     const id = Number(req.params.id);
     const { role } = req.body;
@@ -85,7 +85,7 @@ const updateUserRole = async (req, res) => {
 
         if (users[0].ROLE !== 'user' && users[0].ROLE !== 'admin') {
             return res.status(400).json({
-                message: "Service centre accounts cannot be changed here"
+                message: "Service center accounts cannot be changed here"
             });
         }
 
@@ -103,21 +103,21 @@ const updateUserRole = async (req, res) => {
     }
 };
 
-// service centre accounts waiting for approval list
-const retrievePendingServiceCentres = async (req, res) => {
+// service center accounts waiting for approval list
+const retrievePendingServiceCenters = async (req, res) => {
     try {
         const query = `SELECT
             u.ID AS userId, u.USERNAME AS username, u.EMAIL AS email,
-            c.ID AS centreId, c.NAME AS centreName, c.ADDRESS AS address, c.PHONE AS phone
+            c.ID AS centerId, c.NAME AS centerName, c.ADDRESS AS address, c.PHONE AS phone
             FROM USERS AS u
-            INNER JOIN SERVICECENTRES AS c ON u.ID = c.OWNERID
+            INNER JOIN SERVICECENTERS AS c ON u.ID = c.OWNERID
             WHERE u.ROLE = 'pendingServiceCenter'`;
-        const [centres] = await db.query(query);
+        const [centers] = await db.query(query);
 
         return res.status(200).json({
             status: "success",
-            results: centres.length,
-            data: centres
+            results: centers.length,
+            data: centers
         });
     } catch (error) {
         return res.status(500).json({
@@ -126,8 +126,8 @@ const retrievePendingServiceCentres = async (req, res) => {
     }
 };
 
-// approve a pending service centre account
-const approveServiceCentre = async (req, res) => {
+// approve a pending service center account
+const approveServiceCenter = async (req, res) => {
     const id = Number(req.params.id);
 
     if (!Number.isSafeInteger(id) || id <= 0) {
@@ -138,21 +138,21 @@ const approveServiceCentre = async (req, res) => {
 
     try {
         const selectQuery = `SELECT u.ID FROM USERS AS u
-            INNER JOIN SERVICECENTRES AS c ON u.ID = c.OWNERID
+            INNER JOIN SERVICECENTERS AS c ON u.ID = c.OWNERID
             WHERE u.ID = ? AND u.ROLE = 'pendingServiceCenter'`;
         const [users] = await db.query(selectQuery, [id]);
 
         if (users.length === 0) {
             return res.status(404).json({
-                message: "Pending service centre not found"
+                message: "Pending service center not found"
             });
         }
 
-        await db.query(`UPDATE SERVICECENTRES SET APPROVED = TRUE WHERE OWNERID = ?`, [id]);
+        await db.query(`UPDATE SERVICECENTERS SET APPROVED = TRUE WHERE OWNERID = ?`, [id]);
         await db.query(`UPDATE USERS SET ROLE = 'serviceCenter' WHERE ID = ?`, [id]);
 
         return res.status(200).json({
-            message: "Service centre approved successfully"
+            message: "Service center approved successfully"
         });
     } catch (error) {
         return res.status(500).json({
@@ -165,6 +165,6 @@ module.exports = {
     retrieveAllUsers,
     retrieveUserById,
     updateUserRole,
-    retrievePendingServiceCentres,
-    approveServiceCentre
+    retrievePendingServiceCenters,
+    approveServiceCenter
 };

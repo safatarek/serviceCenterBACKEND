@@ -39,25 +39,25 @@ const verifyAdmin = (req, res, next) =>{
     });
 }
 
-const verifyServiceCentre = (req, res, next) =>{
+const verifyServiceCenter = (req, res, next) =>{
     verifyToken(req, res, async ()=>{
         if (req.user.role != 'serviceCenter'){
             return res.status(403).json({
-                message: "Access denied. Approved service centre only"
+                message: "Access denied. Approved service center only"
             });
         }
 
         try {
-            const query = `SELECT ID FROM SERVICECENTRES WHERE OWNERID = ? AND APPROVED = TRUE`;
-            const [centres] = await db.query(query, [req.user.id]);
+            const query = `SELECT ID FROM SERVICECENTERS WHERE OWNERID = ? AND APPROVED = TRUE`;
+            const [centers] = await db.query(query, [req.user.id]);
 
-            if (centres.length === 0) {
+            if (centers.length === 0) {
                 return res.status(403).json({
-                    message: "Access denied. Approved service centre only"
+                    message: "Access denied. Approved service center only"
                 });
             }
 
-            req.centreId = centres[0].ID;
+            req.centerId = centers[0].ID;
             next();
         } catch (error) {
             return res.status(500).json({
@@ -70,5 +70,5 @@ const verifyServiceCentre = (req, res, next) =>{
 module.exports = {
     verifyToken,
     verifyAdmin,
-    verifyServiceCentre
+    verifyServiceCenter
 }

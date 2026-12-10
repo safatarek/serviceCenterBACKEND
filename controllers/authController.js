@@ -13,7 +13,7 @@ const signToken = require('../utils/signToken')
 dotenv.config();
 
 const registerUser = async (req, res) => {
-    const { username, email, password, role, centreName, address, phone } = req.body;
+    const { username, email, password, role, centerName, address, phone } = req.body;
 
     const requestedRole = role || 'user';
 
@@ -59,21 +59,21 @@ const registerUser = async (req, res) => {
         });
     }
 
-    // Service centres have to also send their centre's information for registration
+    // Service centers have to also send their center's information for registration
     if (requestedRole === 'serviceCenter') {
-        const centreError = validateRequired(
-            { centreName, address, phone },
-            ['centreName', 'address', 'phone']
+        const centerError = validateRequired(
+            { centerName, address, phone },
+            ['centerName', 'address', 'phone']
         );
 
-        if (centreError) {
+        if (centerError) {
             return res.status(400).json({
-                message: centreError
+                message: centerError
             });
         }
     }
 
-    // New service centres have to wait for admin approval
+    // New service centers have to wait for admin approval
     let accountRole;
     if (requestedRole === 'serviceCenter') {
         accountRole = 'pendingServiceCenter';
@@ -97,14 +97,14 @@ const registerUser = async (req, res) => {
         ]);
 
         if (requestedRole === 'serviceCenter') {
-            const centreQuery = `
-                INSERT INTO SERVICECENTRES (OWNERID, NAME, ADDRESS, PHONE)
+            const centerQuery = `
+                INSERT INTO SERVICECENTERS (OWNERID, NAME, ADDRESS, PHONE)
                 VALUES (?, ?, ?, ?)
             `;
 
-            await db.query(centreQuery, [
+            await db.query(centerQuery, [
                 result.insertId,
-                centreName.trim(),
+                centerName.trim(),
                 address.trim(),
                 phone.trim()
             ]);
@@ -121,7 +121,7 @@ const registerUser = async (req, res) => {
 
         return res.status(201).json({
             message: requestedRole === 'serviceCenter'
-                ? 'Service centre registered and wait for admin approval'
+                ? 'Service center registered and wait for admin approval'
                 : 'User registered successfully',
             role: accountRole,
             token: token
