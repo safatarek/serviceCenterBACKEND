@@ -119,10 +119,15 @@ const registerUser = async (req, res) => {
             maxAge: 60 * 60 * 1000 // 1 hour
         });
 
+        let message;
+        if (requestedRole === 'serviceCenter') {
+            message = 'Service center registered, waiting for admin approval';
+        } else {
+            message = 'User registered successfully';
+        }
+
         return res.status(201).json({
-            message: requestedRole === 'serviceCenter'
-                ? 'Service center registered and wait for admin approval'
-                : 'User registered successfully',
+            message: message,
             role: accountRole,
             token: token
         });
