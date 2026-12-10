@@ -40,3 +40,57 @@ The server is running at `http://localhost:5000`. Terminal has to stay open in o
    ```sql
    UPDATE USERS SET ROLE = 'admin' WHERE EMAIL = 'admin_email';
    ```
+
+## Who uses it
+
+| Role | What they can do |
+| --- | --- |
+| **Customer** (`user`) | Browse centers, services and free slots, book a slot, see their bookings, and review a center after a completed booking |
+| **Service center** (`serviceCenter`) | Signs up with its center details and waits for admin approval. Once approved, it edits its own details, adds/edits/deletes services, adds/deletes slots, and accepts, rejects or completes bookings |
+| **Admin** (`admin`) | Approves new service centers, views users, and changes users between customer and admin |
+
+## How it works
+
+1. A service center registers with `"role": "serviceCenter"`, `centerName`, `address` and `phone`. It starts as `pendingServiceCenter`.
+2. The admin approves it. The center logs in again and can now add services and slots.
+3. A customer books a free slot. The booking starts as **Pending**.
+4. The center changes the booking to **Accepted** or **Rejected**, and later from Accepted to **Completed**. A rejected booking frees the slot again.
+5. After a completed booking, the customer can review the center (rating 1 to 5). Each center's average rating and review count are calculated in JavaScript.
+
+## Routes:
+
+All routes start with `http://localhost:5000`.
+
+| Method | Route | Who can use it |
+| --- | --- | --- |
+| POST | /auth/register | Anyone |
+| POST | /auth/login | Anyone |
+| POST | /auth/logout | Anyone |
+| GET | /service-centers | Anyone |
+| GET | /service-centers/:id | Anyone |
+| GET, PUT | /service-centers/mine | Service center |
+| GET | /services (optional `?centerId=1`) | Anyone |
+| GET | /services/:id | Anyone |
+| POST | /services | Service center |
+| PUT, DELETE | /services/:id | Service center |
+| GET | /slots (optional `?serviceId=1`) | Anyone |
+| GET | /slots/mine | Service center |
+| POST | /slots | Service center |
+| DELETE | /slots/:id | Service center |
+| GET | /bookings, /bookings/:id | Logged in (each role sees its own) |
+| POST | /bookings | Customer |
+| PUT | /bookings/:id/status | Service center |
+| GET | /reviews (optional `?centerId=1`) | Anyone |
+| POST | /reviews | Customer |
+| GET | /users, /users/:id | Admin |
+| GET | /users/pending-service-centers | Admin |
+| PUT | /users/:id/approve | Admin |
+| PUT | /users/:id/role | Admin |
+
+## Security implemented:
+
+- Passwords are hashed with bcrypt.
+- Logging in gives a JWT token stored in a cookie that expires after 1 hour.
+- Middleware checks who you are before protected routes run (`verifyToken`, `verifyAdmin`, `verifyServiceCenter`).
+- Login and register are rate limited to stop password guessing.
+- All SQL queries use ? placeholders to prevent SQL injection.
