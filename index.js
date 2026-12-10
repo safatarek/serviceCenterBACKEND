@@ -5,6 +5,7 @@ const cors = require('cors');
 const authRouter = require('./routes/authRoutes');
 const userRouter = require('./routes/userRoutes');
 const serviceCenterRouter = require('./routes/serviceCenterRoutes');
+const serviceRouter = require('./routes/serviceRoutes');
 
 // Create an instance of the Express application
 const app = express();
@@ -26,6 +27,8 @@ app.use(cookieParser());
 app.use('/auth', limiter, authRouter); // Apply rate limiting to login and register requests
 app.use('/users', userRouter);
 app.use('/service-centers', serviceCenterRouter);
+app.use('/services', serviceRouter);
+
 
 module.exports = {
   app,
