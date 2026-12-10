@@ -8,6 +8,7 @@ const serviceCenterRouter = require('./routes/serviceCenterRoutes');
 const serviceRouter = require('./routes/serviceRoutes');
 const slotRouter = require('./routes/slotRoutes');
 const bookingRouter = require('./routes/bookingRoutes');
+const reviewRouter = require('./routes/reviewRoutes');
 
 // Create an instance of the Express application
 const app = express();
@@ -32,6 +33,7 @@ app.use('/service-centers', serviceCenterRouter);
 app.use('/services', serviceRouter);
 app.use('/slots', slotRouter);
 app.use('/bookings', bookingRouter);
+app.use('/reviews', reviewRouter);
 
 module.exports = {
   app,
