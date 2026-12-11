@@ -39,6 +39,18 @@ const verifyAdmin = (req, res, next) =>{
     });
 }
 
+const verifyCustomer = (req, res, next) =>{
+    verifyToken(req, res, ()=>{
+        if (req.user.role != 'user'){
+            return res.status(403).json({
+                message: "Access denied. Customers only"
+            });
+        }
+
+        next();
+    });
+}
+
 const verifyServiceCenter = (req, res, next) =>{
     verifyToken(req, res, async ()=>{
         if (req.user.role != 'serviceCenter'){
@@ -70,5 +82,6 @@ const verifyServiceCenter = (req, res, next) =>{
 module.exports = {
     verifyToken,
     verifyAdmin,
+    verifyCustomer,
     verifyServiceCenter
 }

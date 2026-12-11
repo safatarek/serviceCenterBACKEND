@@ -33,12 +33,6 @@ const retrieveReviews = async (req, res) => {
 
 // customers rate 1-5 and review a center after booking is done
 const createReview = async (req, res) => {
-    if (req.user.role !== 'user') {
-        return res.status(403).json({
-            message: "Only an approved customer can write reviews"
-        });
-    }
-
     const { centerId, rating, reviewText } = req.body;
 
     if (!centerId || !rating || !reviewText) {

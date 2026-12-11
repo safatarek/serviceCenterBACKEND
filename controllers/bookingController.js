@@ -88,12 +88,6 @@ const retrieveBookingById = async (req, res) => {
 
 // customer books an available slot and the booking starts as Pending
 const createBooking = async (req, res) => {
-    if (req.user.role !== 'user') {
-        return res.status(403).json({
-            message: "Only customers can make bookings"
-        });
-    }
-
     const { slotId, vehicleBrand, vehicleModel, contactName, contactPhone } = req.body;
 
     if (!slotId || !vehicleBrand || !vehicleModel || !contactName || !contactPhone) {
