@@ -5,7 +5,7 @@ const retrieveAvailableSlots = async (req, res) => {
     const serviceId = req.query.serviceId;
 
     try {
-        let query = `SELECT a.ID, a.SERVICEID, s.NAME AS SERVICENAME, c.NAME AS CENTERNAME,
+        let query = `SELECT a.ID, a.SERVICEID, s.NAME AS SERVICENAME, c.NAME AS CENTERNAME, s.PRICE,
             a.SLOTDATE, a.STARTTIME, a.ENDTIME
             FROM APPOINTMENTSLOTS AS a
             INNER JOIN SERVICES AS s ON a.SERVICEID = s.ID
