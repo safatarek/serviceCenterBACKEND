@@ -27,7 +27,9 @@ app.use(cors({
   credentials: true
 }));
 app.use(cookieParser());
-app.use('/auth', limiter, authRouter); // Apply rate limiting to login and register requests
+app.use('/auth/login', limiter); // limit login attempts
+app.use('/auth/register', limiter); // limit signup attempts
+app.use('/auth', authRouter);
 app.use('/users', userRouter);
 app.use('/service-centers', serviceCenterRouter);
 app.use('/services', serviceRouter);
