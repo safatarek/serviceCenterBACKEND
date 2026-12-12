@@ -138,8 +138,7 @@ const registerUser = async (req, res) => {
 
         return res.status(201).json({
             message: message,
-            role: accountRole,
-            token: token
+            role: accountRole
         });
 
     } catch (error) {
