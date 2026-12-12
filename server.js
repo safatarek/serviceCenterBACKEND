@@ -30,8 +30,8 @@ async function startServer() {
     await db.query(createReviewTable);
     console.log('Reviews table created or already exists.');
 
-    app.listen(process.env.PORT, process.env.HOSTNAME, () => {
-      console.log(`Server is running at http://${process.env.HOSTNAME}:${process.env.PORT}`);
+    app.listen(process.env.PORT, () => {
+      console.log(`Server is running at ${process.env.PORT}`);
     });
   } catch (error) {
     console.error('Error initializing the database:', error);

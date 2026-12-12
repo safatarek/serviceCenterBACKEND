@@ -11,6 +11,17 @@ const signToken = require('../utils/signToken')
 
 dotenv.config();
 
+
+//HOSTING
+let cookieSameSite = 'lax';
+let cookieSecure = false;
+if (process.env.NODE_ENV === 'production') {
+    cookieSameSite = 'none';
+    cookieSecure = true;
+}
+//HOSTING
+
+
 const registerUser = async (req, res) => {
     const { username, email, password, role, centerName, address, phone } = req.body;
 
@@ -113,8 +124,8 @@ const registerUser = async (req, res) => {
 
         res.cookie('jwt', token, {
             httpOnly: true,
-            secure: false,
-            sameSite: 'lax',
+            secure: cookieSecure,
+            sameSite: cookieSameSite,
             maxAge: 60 * 60 * 1000 // 1 hour
         });
 
@@ -187,8 +198,8 @@ const loginUser = async (req, res) => {
 
         res.cookie('jwt', token, {
             httpOnly: true,
-            secure: false,
-            sameSite: 'lax',
+            secure: cookieSecure,
+            sameSite: cookieSameSite,
             maxAge: 60 * 60 * 1000 // 1 hour
         });
 
@@ -212,8 +223,8 @@ const loginUser = async (req, res) => {
 const logoutUser = (req, res) => {
     res.clearCookie('jwt', {
         httpOnly: true,
-        secure: false,
-        sameSite: 'lax'
+        secure: cookieSecure,
+        sameSite: cookieSameSite,
     });
 
     return res.status(200).json({

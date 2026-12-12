@@ -12,6 +12,7 @@ const reviewRouter = require('./routes/reviewRoutes');
 
 // Create an instance of the Express application
 const app = express();
+app.set('trust proxy', 1); // railway's requests by proxy for rate limiter
 
 // Rate limiting middleware to prevent abuse
 const limiter = rateLimit({
@@ -23,7 +24,7 @@ const limiter = rateLimit({
 // Use middleware to parse JSON data from request bodies
 app.use(express.json());
 app.use(cors({
-  origin: 'http://127.0.0.1:5500',
+  origin: ['http://127.0.0.1:5500', process.env.FRONTEND_URL],
   credentials: true
 }));
 app.use(cookieParser());
